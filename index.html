@@ -3,11 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PT JRI MUNAWAR GROUP PERSEORANGAN</title>
+<title>JRI MUNAWAR GROUP</title>
+
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png">
+
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
     min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
@@ -22,6 +25,7 @@
     gap: clamp(8px, 2vw, 14px);
     padding: clamp(10px, 2.5vw, 18px) clamp(12px, 4vw, 30px) clamp(4px, 1vw, 8px);
   }
+
   .logo {
     width: clamp(38px, 9vw, 54px);
     height: clamp(38px, 9vw, 54px);
@@ -34,10 +38,31 @@
     flex-shrink: 0;
     overflow: hidden;
   }
-  .logo img { width: 94%; height: 94%; object-fit: contain; display: block; }
-  .nama { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.25); line-height: 1.3; min-width: 0; }
-  .nama .utama { font-size: clamp(12px, 3.2vw, 15px); font-weight: bold; letter-spacing: 0.5px; }
-  .nama .sub { font-size: clamp(8px, 2vw, 10px); letter-spacing: clamp(1px, 0.3vw, 2px); }
+
+  .logo img {
+    width: 94%;
+    height: 94%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .nama {
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    line-height: 1.3;
+    min-width: 0;
+  }
+
+  .nama .utama {
+    font-size: clamp(12px, 3.2vw, 15px);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+
+  .nama .sub {
+    font-size: clamp(8px, 2vw, 10px);
+    letter-spacing: clamp(1px, 0.3vw, 2px);
+  }
 
   /* Tombol bahasa ID/EN di pojok kanan */
   .lang-toggle {
@@ -49,6 +74,7 @@
     display: flex;
     flex-shrink: 0;
   }
+
   .lang-toggle button {
     border: none;
     background: none;
@@ -60,7 +86,11 @@
     cursor: pointer;
     transition: background 0.2s;
   }
-  .lang-toggle button.aktif { background: #ffffff; color: #14508f; }
+
+  .lang-toggle button.aktif {
+    background: #ffffff;
+    color: #14508f;
+  }
 
   /* ===== MENU NAVIGASI ===== */
   .navbar {
@@ -69,9 +99,24 @@
     border-radius: clamp(8px, 1.5vw, 10px);
     padding: 4px;
   }
-  .navbar-isi { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .navbar ul { list-style: none; display: flex; flex-wrap: wrap; }
-  .navbar > .navbar-isi > ul > li { position: relative; }
+
+  .navbar-isi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .navbar > .navbar-isi > ul > li {
+    position: relative;
+  }
+
   .navbar a {
     display: block;
     padding: 11px 16px;
@@ -84,8 +129,11 @@
     white-space: nowrap;
     transition: background 0.2s;
   }
+
   .navbar > .navbar-isi > ul > li > a:hover,
-  .navbar > .navbar-isi > ul > li.terbuka > a { background: rgba(255,255,255,0.18); }
+  .navbar > .navbar-isi > ul > li.terbuka > a {
+    background: rgba(255,255,255,0.18);
+  }
 
   /* ===== KOTAK PENCARIAN ===== */
   .cari-box {
@@ -96,6 +144,7 @@
     padding: 3px 4px 3px 14px;
     flex-shrink: 0;
   }
+
   .cari-box input {
     border: none;
     outline: none;
@@ -104,16 +153,21 @@
     background: none;
     color: #14508f;
   }
+
   .cari-box button {
     border: none;
     background: #1e6fd9;
     color: #fff;
-    width: 28px; height: 28px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     cursor: pointer;
     font-size: 12px;
   }
-  .cari-box button:hover { background: #14508f; }
+
+  .cari-box button:hover {
+    background: #14508f;
+  }
 
   /* Bar hasil pencarian */
   .info-cari {
@@ -130,7 +184,11 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .info-cari.tampil { display: flex; }
+
+  .info-cari.tampil {
+    display: flex;
+  }
+
   .info-cari button {
     border: none;
     background: #6b5300;
@@ -146,7 +204,8 @@
   .dropdown {
     display: none;
     position: absolute;
-    top: 100%; left: 0;
+    top: 100%;
+    left: 0;
     background: #ffffff;
     min-width: 240px;
     border-radius: 8px;
@@ -154,7 +213,11 @@
     overflow: hidden;
     z-index: 10;
   }
-  .dropdown.terbuka { display: block; }
+
+  .dropdown.terbuka {
+    display: block;
+  }
+
   .dropdown a {
     display: block;
     padding: 12px 14px;
@@ -164,8 +227,14 @@
     font-weight: normal;
     border-bottom: 1px solid #eef3fa;
   }
-  .dropdown a:last-child { border-bottom: none; }
-  .dropdown a:hover { background: #eaf2fc; }
+
+  .dropdown a:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown a:hover {
+    background: #eaf2fc;
+  }
 
   /* Tombol ☰ (HP/tablet) */
   .tombol-menu {
@@ -181,20 +250,49 @@
     text-align: left;
     border-radius: 8px;
   }
-  .tombol-menu:hover { background: rgba(255,255,255,0.18); }
+
+  .tombol-menu:hover {
+    background: rgba(255,255,255,0.18);
+  }
 
   /* ============ TABLET & HP (820px ke bawah) ============ */
   @media (max-width: 820px) {
-    .tombol-menu { display: block; }
-    .navbar-isi { flex-direction: column; align-items: stretch; }
-    .navbar ul { display: none; flex-direction: column; }
-    .navbar ul.aktif { display: flex; }
+    .tombol-menu {
+      display: block;
+    }
 
-    .navbar > .navbar-isi > ul > li > a { white-space: normal; padding: 14px 16px; }
-    .navbar > .navbar-isi > ul > li + li { border-top: 1px solid rgba(255,255,255,0.12); }
+    .navbar-isi {
+      flex-direction: column;
+      align-items: stretch;
+    }
 
-    .cari-box { margin: 0 8px 8px; padding: 4px 4px 4px 14px; }
-    .cari-box input { width: 100%; flex: 1; }
+    .navbar ul {
+      display: none;
+      flex-direction: column;
+    }
+
+    .navbar ul.aktif {
+      display: flex;
+    }
+
+    .navbar > .navbar-isi > ul > li > a {
+      white-space: normal;
+      padding: 14px 16px;
+    }
+
+    .navbar > .navbar-isi > ul > li + li {
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .cari-box {
+      margin: 0 8px 8px;
+      padding: 4px 4px 4px 14px;
+    }
+
+    .cari-box input {
+      width: 100%;
+      flex: 1;
+    }
 
     .dropdown {
       position: static;
@@ -204,17 +302,32 @@
       background: rgba(255,255,255,0.96);
       margin: 4px 8px 8px;
     }
-    .dropdown a { padding: 13px 16px 13px 30px; font-size: 12.5px; }
+
+    .dropdown a {
+      padding: 13px 16px 13px 30px;
+      font-size: 12.5px;
+    }
   }
 
   /* ============ HP KECIL (360px ke bawah) ============ */
   @media (max-width: 360px) {
-    .logo { width: 36px; height: 36px; }
-    .nama .utama { font-size: 11.5px; }
-    .nama .sub { font-size: 7.5px; letter-spacing: 1px; }
+    .logo {
+      width: 36px;
+      height: 36px;
+    }
+
+    .nama .utama {
+      font-size: 11.5px;
+    }
+
+    .nama .sub {
+      font-size: 7.5px;
+      letter-spacing: 1px;
+    }
   }
 </style>
 </head>
+
 <body>
 
   <!-- HEADER -->
@@ -222,10 +335,11 @@
     <div class="logo">
       <img src="WhatsApp_Image_2026-11-01_at_12.42.55-removebg-preview.png" alt="Logo JRI">
     </div>
+
     <div class="nama">
-      <div class="utama">PT JRI MUNAWAR GROUP</div>
-      <div class="sub">Perorangan</div>
+      <div class="utama">JRI MUNAWAR GROUP</div>
     </div>
+
     <div class="lang-toggle">
       <button id="btnID" class="aktif" onclick="setBahasa('id')">ID</button>
       <button id="btnEN" onclick="setBahasa('en')">EN</button>
@@ -234,61 +348,163 @@
 
   <!-- MENU NAVIGASI + PENCARIAN -->
   <div class="navbar">
-    <button class="tombol-menu" onclick="toggleMenu()">☰ <span data-id="Menu" data-en="Menu">Menu</span></button>
+
+    <button class="tombol-menu" onclick="toggleMenu()">
+      ☰ <span data-id="Menu" data-en="Menu">Menu</span>
+    </button>
+
     <div class="navbar-isi">
       <ul id="daftarMenu">
-        <li><a href="#"><span data-id="Beranda" data-en="Home">Beranda</span></a></li>
+
+        <!-- 01. BERANDA -->
         <li>
-          <a onclick="bukaSub(this)"><span data-id="Profil Perusahaan" data-en="Company Profile">Profil Perusahaan</span> ▾</a>
+          <a href="#">
+            <span data-id="Beranda" data-en="Home">Beranda</span>
+          </a>
+        </li>
+
+        <!-- 02. TENTANG KAMI -->
+        <li>
+          <a onclick="bukaSub(this)">
+            <span data-id="Tentang Kami" data-en="About Us">Tentang Kami</span> ▾
+          </a>
+
           <div class="dropdown">
-            <a href="#"><span data-id="Tentang Perusahaan" data-en="About the Company">Tentang Perusahaan</span></a>
-            <a href="#"><span data-id="Identitas &amp; Nama Perusahaan" data-en="Identity &amp; Company Name">Identitas &amp; Nama Perusahaan</span></a>
-            <a href="#"><span data-id="Karakteristik Usaha Mikro" data-en="Micro Business Characteristics">Karakteristik Usaha Mikro</span></a>
+            <a href="#">
+              <span data-id="Profil JRI Munawar Group" data-en="JRI Munawar Group Profile">Profil JRI Munawar Group</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Sejarah dan Perjalanan" data-en="History and Journey">Sejarah dan Perjalanan</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Visi dan Misi" data-en="Vision and Mission">Visi dan Misi</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Nilai dan Prinsip" data-en="Values and Principles">Nilai dan Prinsip</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Arah dan Tujuan" data-en="Direction and Objectives">Arah dan Tujuan</span>
+            </a>
           </div>
         </li>
+
+        <!-- 03. BIDANG USAHA -->
         <li>
-          <a onclick="bukaSub(this)"><span data-id="Ruang Lingkup Usaha" data-en="Business Scope">Ruang Lingkup Usaha</span> ▾</a>
+          <a onclick="bukaSub(this)">
+            <span data-id="Bidang Usaha" data-en="Business Fields">Bidang Usaha</span> ▾
+          </a>
+
           <div class="dropdown">
-            <a href="#"><span data-id="Perdagangan" data-en="Trading">Perdagangan</span></a>
-            <a href="#"><span data-id="Jasa" data-en="Services">Jasa</span></a>
-            <a href="#"><span data-id="Produksi" data-en="Production">Produksi</span></a>
-            <a href="#"><span data-id="Teknologi &amp; Digital" data-en="Technology &amp; Digital">Teknologi &amp; Digital</span></a>
-            <a href="#"><span data-id="Media &amp; Industri Kreatif" data-en="Media &amp; Creative Industry">Media &amp; Industri Kreatif</span></a>
+            <a href="#">
+              <span data-id="Gambaran Umum Kegiatan Usaha" data-en="Overview of Business Activities">Gambaran Umum Kegiatan Usaha</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Perdagangan" data-en="Trading">Perdagangan</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Penyewaan dan Pengelolaan Ruang Usaha" data-en="Business Space Rental and Management">Penyewaan dan Pengelolaan Ruang Usaha</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Bidang Usaha Lainnya" data-en="Other Business Fields">Bidang Usaha Lainnya</span>
+            </a>
           </div>
         </li>
+
+        <!-- 04. PENGEMBANGAN USAHA -->
         <li>
-          <a onclick="bukaSub(this)"><span data-id="Tata Kelola" data-en="Governance">Tata Kelola</span> ▾</a>
+          <a onclick="bukaSub(this)">
+            <span data-id="Pengembangan Usaha" data-en="Business Development">Pengembangan Usaha</span> ▾
+          </a>
+
           <div class="dropdown">
-            <a href="#"><span data-id="Administrasi" data-en="Administration">Administrasi</span></a>
-            <a href="#"><span data-id="Pengelolaan Keuangan" data-en="Financial Management">Pengelolaan Keuangan</span></a>
-            <a href="#"><span data-id="Kepatuhan &amp; Legalitas" data-en="Compliance &amp; Legality">Kepatuhan &amp; Legalitas</span></a>
+            <a href="#">
+              <span data-id="Strategi Pengembangan" data-en="Development Strategy">Strategi Pengembangan</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Inisiatif dan Rencana Usaha" data-en="Business Initiatives and Plans">Inisiatif dan Rencana Usaha</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Proyek dan Realisasi" data-en="Projects and Implementation">Proyek dan Realisasi</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Pencapaian dan Pertumbuhan" data-en="Achievements and Growth">Pencapaian dan Pertumbuhan</span>
+            </a>
           </div>
         </li>
+
+        <!-- 05. INFORMASI -->
         <li>
-          <a onclick="bukaSub(this)"><span data-id="Arah Pengembangan" data-en="Development Direction">Arah Pengembangan</span> ▾</a>
+          <a onclick="bukaSub(this)">
+            <span data-id="Informasi" data-en="Information">Informasi</span> ▾
+          </a>
+
           <div class="dropdown">
-            <a href="#"><span data-id="Rencana Pengembangan Bertahap" data-en="Gradual Development Plan">Rencana Pengembangan Bertahap</span></a>
-            <a href="#"><span data-id="Pembentukan Lini Bisnis" data-en="Business Line Formation">Pembentukan Lini Bisnis</span></a>
-            <a href="#"><span data-id="Pengelolaan Sumber Daya" data-en="Resource Management">Pengelolaan Sumber Daya</span></a>
+            <a href="#">
+              <span data-id="Berita dan Kabar" data-en="News and Updates">Berita dan Kabar</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Pengumuman" data-en="Announcements">Pengumuman</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Publikasi" data-en="Publications">Publikasi</span>
+            </a>
           </div>
         </li>
-        <li><a href="#"><span data-id="Kontak" data-en="Contact">Kontak</span></a></li>
+
+        <!-- 06. HUBUNGI KAMI -->
+        <li>
+          <a onclick="bukaSub(this)">
+            <span data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</span> ▾
+          </a>
+
+          <div class="dropdown">
+            <a href="#">
+              <span data-id="Informasi Kontak" data-en="Contact Information">Informasi Kontak</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Alamat dan Lokasi" data-en="Address and Location">Alamat dan Lokasi</span>
+            </a>
+
+            <a href="#">
+              <span data-id="Pertanyaan dan Permintaan Informasi" data-en="Questions and Information Requests">Pertanyaan dan Permintaan Informasi</span>
+            </a>
+          </div>
+        </li>
+
       </ul>
 
       <form class="cari-box" onsubmit="cariSekarang(event)">
         <input type="text" id="inputCari" placeholder="Cari di situs...">
         <button type="submit">🔍</button>
       </form>
+
     </div>
   </div>
 
   <!-- BAR HASIL PENCARIAN -->
   <div class="info-cari" id="infoCari">
     <span id="teksInfo"></span>
-    <button onclick="resetCari()">✕ <span data-id="Tutup" data-en="Close">Tutup</span></button>
+
+    <button onclick="resetCari()">
+      ✕ <span data-id="Tutup" data-en="Close">Tutup</span>
+    </button>
   </div>
 
 <script>
+
   /* ===== MENU ☰ (HP/TABLET) ===== */
   function toggleMenu() {
     document.getElementById('daftarMenu').classList.toggle('aktif');
@@ -298,8 +514,15 @@
   function bukaSub(el) {
     var sub = el.nextElementSibling;
     var sedangTerbuka = sub.classList.contains('terbuka');
-    document.querySelectorAll('.dropdown.terbuka').forEach(function(d) { d.classList.remove('terbuka'); });
-    document.querySelectorAll('li.terbuka').forEach(function(li) { li.classList.remove('terbuka'); });
+
+    document.querySelectorAll('.dropdown.terbuka').forEach(function(d) {
+      d.classList.remove('terbuka');
+    });
+
+    document.querySelectorAll('li.terbuka').forEach(function(li) {
+      li.classList.remove('terbuka');
+    });
+
     if (!sedangTerbuka) {
       sub.classList.add('terbuka');
       el.parentElement.classList.add('terbuka');
@@ -309,21 +532,28 @@
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.navbar')) {
       document.getElementById('daftarMenu').classList.remove('aktif');
-      document.querySelectorAll('.dropdown.terbuka').forEach(function(d) { d.classList.remove('terbuka'); });
-      document.querySelectorAll('li.terbuka').forEach(function(li) { li.classList.remove('terbuka'); });
+
+      document.querySelectorAll('.dropdown.terbuka').forEach(function(d) {
+        d.classList.remove('terbuka');
+      });
+
+      document.querySelectorAll('li.terbuka').forEach(function(li) {
+        li.classList.remove('terbuka');
+      });
     }
   });
 
   /* ===== PENCARIAN DINAMIS ===== */
   function cariSekarang(e) {
     if (e) e.preventDefault();
+
     var q = document.getElementById('inputCari').value.trim().toLowerCase();
     var info = document.getElementById('infoCari');
     var bahasa = document.documentElement.lang === 'en' ? 'en' : 'id';
 
-    if (q === '') { 
-      resetCari(); 
-      return; 
+    if (q === '') {
+      resetCari();
+      return;
     }
 
     var menuItems = document.querySelectorAll('#daftarMenu a span');
@@ -331,9 +561,12 @@
 
     menuItems.forEach(function(item) {
       var text = item.textContent.toLowerCase();
+
       if (text.includes(q)) {
         count++;
+
         var parentDropdown = item.closest('.dropdown');
+
         if (parentDropdown) {
           parentDropdown.classList.add('terbuka');
           parentDropdown.previousElementSibling.parentElement.classList.add('terbuka');
@@ -342,8 +575,12 @@
     });
 
     var teksHasil = bahasa === 'id'
-      ? (count > 0 ? 'Ditemukan ' + count + ' menu yang cocok dengan "' + q + '"' : 'Tidak ditemukan hasil untuk "' + q + '"')
-      : (count > 0 ? 'Found ' + count + ' matching menu item(s) for "' + q + '"' : 'No results found for "' + q + '"');
+      ? (count > 0
+          ? 'Ditemukan ' + count + ' menu yang cocok dengan "' + q + '"'
+          : 'Tidak ditemukan hasil untuk "' + q + '"')
+      : (count > 0
+          ? 'Found ' + count + ' matching menu item(s) for "' + q + '"'
+          : 'No results found for "' + q + '"');
 
     document.getElementById('teksInfo').textContent = teksHasil;
     info.classList.add('tampil');
@@ -352,8 +589,14 @@
   function resetCari() {
     document.getElementById('inputCari').value = '';
     document.getElementById('infoCari').classList.remove('tampil');
-    document.querySelectorAll('.dropdown.terbuka').forEach(function(d) { d.classList.remove('terbuka'); });
-    document.querySelectorAll('li.terbuka').forEach(function(li) { li.classList.remove('terbuka'); });
+
+    document.querySelectorAll('.dropdown.terbuka').forEach(function(d) {
+      d.classList.remove('terbuka');
+    });
+
+    document.querySelectorAll('li.terbuka').forEach(function(li) {
+      li.classList.remove('terbuka');
+    });
   }
 
   /* ===== GANTI BAHASA ID/EN ===== */
@@ -361,16 +604,20 @@
     document.querySelectorAll('[data-id]').forEach(function(el) {
       el.textContent = el.getAttribute('data-' + lang);
     });
+
     document.documentElement.lang = lang;
+
     document.getElementById('btnID').classList.toggle('aktif', lang === 'id');
     document.getElementById('btnEN').classList.toggle('aktif', lang === 'en');
+
     document.getElementById('inputCari').placeholder =
       lang === 'id' ? 'Cari di situs...' : 'Search the site...';
-      
-    if(document.getElementById('infoCari').classList.contains('tampil')) {
+
+    if (document.getElementById('infoCari').classList.contains('tampil')) {
       cariSekarang();
     }
   }
+
 </script>
 
 </body>
